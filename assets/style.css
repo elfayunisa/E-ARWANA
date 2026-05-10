@@ -1,0 +1,484 @@
+/* ===============================
+   GLOBAL RESET
+=================================*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: #f4f6f9;
+  color: #333;
+}
+
+/* ===============================
+   LAYOUT
+=================================*/
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.content {
+  flex: 1;
+  padding: 24px 30px;
+  background: #f7f9fb;
+}
+
+/* ===============================
+   SIDEBAR
+=================================*/
+.sidebar {
+  width: 250px;
+  background: linear-gradient(180deg, #0f6b2e, #0a4f21);
+  color: white;
+  padding: 25px 18px;
+  position: relative;
+}
+
+.sidebar .logo {
+  margin-bottom: 40px;
+}
+
+.sidebar nav a {
+  display: block;
+  padding: 12px 14px;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  transition: 0.3s ease;
+}
+
+.sidebar nav a:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateX(3px);
+}
+
+.sidebar nav a.active {
+  background: rgba(255, 255, 255, 0.25);
+  font-weight: 600;
+}
+
+/* ===============================
+   TOPBAR
+=================================*/
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 18px 22px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* ===============================
+   PAGE HEADER
+=================================*/
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.page-header h3 {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* ===============================
+   BUTTONS
+=================================*/
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  font-size: 13px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: #0f6b2e;
+  color: white;
+  box-shadow: 0 4px 10px rgba(15, 107, 46, 0.15);
+}
+
+.btn-primary:hover {
+  background: #0c5825;
+}
+
+.btn-file {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #c8e6c9;
+}
+
+.btn-edit {
+  background: #e3f2fd;
+  color: #1565c0;
+  border: 1px solid #bbdefb;
+}
+
+.btn-delete {
+  background: #ffebee;
+  color: #c62828;
+  border: 1px solid #ffcdd2;
+}
+
+/* ===============================
+   FILTER BAR
+=================================*/
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.filter-bar input {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 13px;
+}
+
+.filter-bar button {
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 6px;
+  border: none;
+  background: #0f6b2e;
+  color: white;
+  cursor: pointer;
+}
+
+.filter-bar button:hover {
+  background: #0c5825;
+}
+
+/* ===============================
+   TABLE
+=================================*/
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  background: #2e7d32;
+  color: white;
+  padding: 12px;
+  font-size: 13px;
+}
+
+.table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+
+.table tr:hover {
+  background: #f3f7f4;
+  transition: 0.2s ease;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.file-missing {
+  color: #999;
+  font-size: 13px;
+}
+
+/* ===============================
+   PAGINATION
+=================================*/
+.pagination-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+}
+
+.table-info {
+  font-size: 14px;
+  color: #666;
+}
+
+.pagination a,
+.pagination strong {
+  display: inline-block;
+  padding: 6px 10px;
+  margin-right: 6px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.pagination a {
+  background: #e0e0e0;
+  color: #333;
+}
+
+.pagination a:hover {
+  background: #c8e6c9;
+}
+
+.pagination strong {
+  background: #0f6b2e;
+  color: white;
+}
+
+/* ===============================
+   FOOTER
+=================================*/
+.footer {
+  text-align: center;
+  padding: 18px;
+  background: white;
+  border-top: 1px solid #ddd;
+  font-size: 14px;
+  margin-top: 30px;
+}
+
+.pagination .disabled {
+  background: #eee;
+  color: #aaa;
+  pointer-events: none;
+}
+
+/* ===============================
+   FORM STYLE (EDIT & TAMBAH)
+=================================*/
+.form-container {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  max-width: 600px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #0f6b2e;
+  box-shadow: 0 0 0 2px rgba(15, 107, 46, 0.1);
+}
+
+.form-group small {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #777;
+}
+
+.form-submit {
+  margin-top: 10px;
+}
+
+/* ===============================
+   FORM STYLE FIX
+=================================*/
+
+.card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.card form label {
+  margin-top: 15px;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.card form input[type="text"],
+.card form input[type="date"],
+.card form input[type="file"],
+.card form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+.card form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.card form small {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #666;
+}
+
+/* ===============================
+   DASHBOARD ENHANCEMENT
+=================================*/
+
+.card-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card-container .card {
+  flex: 1;
+  min-width: 250px;
+}
+
+.chart-label {
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+.chart-bar {
+  width: 100%;
+  height: 18px;
+  background: #eceff1;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.chart-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0f6b2e, #2e7d32);
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+.stat-info {
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: #555;
+}
+
+/* ===============================
+   LOGIN PAGE (POLISHED VERSION)
+=================================*/
+
+.login-page {
+  background: linear-gradient(135deg, #0d5f28, #083f1c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  padding: 20px;
+}
+
+.login-card {
+  background: white;
+  padding: 45px 40px;
+  border-radius: 18px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18);
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.login-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.22);
+}
+
+.login-card h2 {
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 24px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.login-card input:focus {
+  outline: none;
+  border-color: #0f6b2e;
+  box-shadow: 0 0 0 3px rgba(15, 107, 46, 0.12);
+}
+
+.login-card button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #0f6b2e;
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.login-card button:hover {
+  background: #0c5825;
+  transform: translateY(-1px);
+}
+
+.login-error {
+  background: #ffebee;
+  color: #c62828;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
